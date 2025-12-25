@@ -1,0 +1,235 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 220 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    --primary: 220 70% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 94%;
+    --secondary-foreground: 220 20% 20%;
+
+    --muted: 220 15% 92%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 165 60% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 220 70% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom design tokens */
+    --sidebar-bg: 220 25% 12%;
+    --sidebar-foreground: 220 15% 85%;
+    --sidebar-accent: 220 25% 18%;
+    --sidebar-border: 220 20% 20%;
+
+    --canvas-bg: 210 20% 97%;
+    --canvas-grid: 220 15% 90%;
+    --canvas-dot: 220 15% 80%;
+
+    /* Component type colors */
+    --node-client: 200 80% 55%;
+    --node-server: 260 60% 55%;
+    --node-database: 25 90% 55%;
+    --node-cache: 340 75% 55%;
+    --node-api: 165 60% 45%;
+
+    /* Connection colors */
+    --connection-line: 220 15% 60%;
+    --connection-http: 200 80% 50%;
+    --connection-ws: 165 60% 45%;
+    --connection-queue: 25 90% 55%;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(220 25% 10% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(220 25% 10% / 0.1), 0 2px 4px -2px hsl(220 25% 10% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(220 25% 10% / 0.1), 0 4px 6px -4px hsl(220 25% 10% / 0.1);
+    --shadow-node: 0 4px 20px -2px hsl(220 25% 10% / 0.15);
+
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-sans: 'Inter', system-ui, sans-serif;
+  }
+
+  .dark {
+    --background: 220 25% 8%;
+    --foreground: 220 15% 95%;
+
+    --card: 220 25% 12%;
+    --card-foreground: 220 15% 95%;
+
+    --popover: 220 25% 12%;
+    --popover-foreground: 220 15% 95%;
+
+    --primary: 220 70% 60%;
+    --primary-foreground: 220 25% 8%;
+
+    --secondary: 220 20% 18%;
+    --secondary-foreground: 220 15% 90%;
+
+    --muted: 220 20% 15%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 165 60% 50%;
+    --accent-foreground: 220 25% 8%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 220 70% 60%;
+
+    --sidebar-bg: 220 25% 6%;
+    --sidebar-foreground: 220 15% 85%;
+    --sidebar-accent: 220 25% 12%;
+    --sidebar-border: 220 20% 15%;
+
+    --canvas-bg: 220 25% 10%;
+    --canvas-grid: 220 20% 15%;
+    --canvas-dot: 220 15% 25%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  /* Navbar Buttons */
+  .nav-btn {
+    @apply px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200;
+    @apply flex items-center gap-2;
+    @apply bg-transparent hover:bg-muted text-foreground;
+  }
+
+  .nav-btn:active {
+    @apply scale-95;
+  }
+
+  .nav-btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90;
+  }
+
+  .nav-btn-danger {
+    @apply text-destructive hover:bg-destructive/10;
+  }
+
+  /* Diagram Nodes */
+  .diagram-node {
+    @apply absolute rounded-lg border-2 cursor-move select-none transition-all duration-200;
+    box-shadow: var(--shadow-node);
+    min-width: 140px;
+  }
+
+  .diagram-node:hover {
+    box-shadow: var(--shadow-lg);
+    @apply scale-[1.02];
+  }
+
+  .diagram-node.selected {
+    @apply ring-2 ring-primary ring-offset-2;
+  }
+
+  .diagram-node-client {
+    @apply bg-[hsl(var(--node-client)/0.1)] border-[hsl(var(--node-client))];
+  }
+
+  .diagram-node-server {
+    @apply bg-[hsl(var(--node-server)/0.1)] border-[hsl(var(--node-server))];
+  }
+
+  .diagram-node-database {
+    @apply bg-[hsl(var(--node-database)/0.1)] border-[hsl(var(--node-database))];
+  }
+
+  .diagram-node-cache {
+    @apply bg-[hsl(var(--node-cache)/0.1)] border-[hsl(var(--node-cache))];
+  }
+
+  .diagram-node-api {
+    @apply bg-[hsl(var(--node-api)/0.1)] border-[hsl(var(--node-api))];
+  }
+
+  /* Sidebar Buttons */
+  .sidebar-btn {
+    @apply w-full px-3 py-2.5 rounded-md text-left text-sm font-medium transition-all duration-200;
+    @apply bg-[hsl(var(--sidebar-accent))] text-[hsl(var(--sidebar-foreground))];
+    @apply hover:bg-[hsl(var(--sidebar-accent)/1.5)] hover:translate-x-0.5;
+    @apply flex items-center gap-3;
+  }
+
+  .sidebar-btn:active {
+    @apply scale-[0.98];
+  }
+
+  .connection-label {
+    @apply absolute px-2 py-0.5 rounded text-xs font-mono font-medium;
+    @apply bg-card border shadow-sm;
+  }
+
+  /* Canvas Container */
+  .canvas-container {
+    @apply relative overflow-hidden;
+    background-color: hsl(var(--canvas-bg));
+    background-image: radial-gradient(hsl(var(--canvas-dot)) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Notes Panel Slide Animation */
+  .notes-panel-enter {
+    animation: slideInRight 0.3s ease-out forwards;
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Scale In Animation */
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out forwards;
+  }
+}
